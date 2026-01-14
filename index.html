@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Celcius Converter</title>
+</head>
+<body>
+    <h1>Celcius Converter</h1>
+    <label>Celcius:</label>
+    <input type="number" id="celcius" placeholder="masukan celcius">
+
+    <p>Fahrenheit: <span id="fresult"></span></p>
+    <p>Reamur: <span id="rresult"></span></p>
+    <p>Kelvin: <span id="kresult"></span></p>
+
+    <script>
+        const input = document.getElementById("celcius");
+        const fresult = document.getElementById("fresult");
+        const rresult = document.getElementById("rresult");
+        const kresult = document.getElementById("kresult");
+
+        input.addEventListener("input", () => {
+            const c = Number(input.value);
+
+            const f = (c * 9/5) + 32;
+            const r = (4/5) * c;
+            const k = c + 273;
+
+            fresult.textContent = f;
+            rresult.textContent = r;
+            kresult.textContent = k;
+        });
+    </script>
+</body>
+</html>
